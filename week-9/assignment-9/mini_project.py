@@ -11,9 +11,12 @@ url = "https://api.restcountries.com/countries/v5?response_fields=names.common,c
 headers = {"Authorization": f"Bearer {API_KEY}"}
 
 #Accessing data
-response = requests.get(url, headers=headers)
-response.raise_for_status()
-data = response.json()
+try:
+ response = requests.get(url, headers=headers)
+ response.raise_for_status()
+ data = response.json()
+except requests.exceptions.RequestException as e:
+    print(f"Error: {e}")
 countries = data["data"]["objects"]
 #print(countries)
 
@@ -47,9 +50,9 @@ try:
             print(f"You selected option {option}.")
     #Add Value Error for not integer input
         if option == 1:
-            search = input("Enter a country name to search: ").strip()
+            search = input("Enter a country name to search: ").strip().lower()
             if search:
-                results = [country for country in cleaned if search in country["name"]]
+                results = [country for country in cleaned if search in country["name"].lower()]
 
                 if results:
                     print(f"\n{'Country':<20} {'Capital':<20} {'Population':>15}")
