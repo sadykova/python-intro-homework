@@ -17,6 +17,8 @@ try:
  data = response.json()
 except requests.exceptions.RequestException as e:
     print(f"Error: {e}")
+    exit()
+    
 countries = data["data"]["objects"]
 #print(countries)
 
@@ -55,11 +57,11 @@ try:
                 results = [country for country in cleaned if search in country["name"].lower()]
 
                 if results:
-                    print(f"\n{'Country':<20} {'Capital':<20} {'Population':>15}")
-                    print("-" * 56)
+                    print(f"\n{'Country':<20} {'Capital':<20} {'Region':<20} {'Population':>15}")
+                    print("-" * 86)
                     sorted_countries = sorted(results, key=lambda c: c["population"], reverse=True)
                     for c in sorted_countries[:10]:
-                        print(f"{c['name']:<20} {c['capital']:<20} {c['population']:>15,}")
+                        print(f"{c['name']:<20} {c['capital']:<20} {c['region']:<20} {c['population']:>15,}")
                 else:
                     print(f"No matches found for '{search}'. Try adjusting your search criteria.")
             else:
